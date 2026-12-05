@@ -28,6 +28,8 @@ Node.js/Express + MongoDB API for reservations and contact messages.
 | GET    | `/api/bookings/lookup?code=&email=`| Find a reservation                        |
 | PATCH  | `/api/bookings/:code/cancel`       | Cancel a reservation                      |
 | POST   | `/api/contact`                     | Submit the contact form                   |
+| DELETE | `/api/admin/contacts/:id`           | Delete a contact message (admin only)     |
+| DELETE | `/api/admin/contacts`               | Clear contact messages (admin only)       |
 | GET    | `/api/health`                      | Health check (server + DB connection)     |
 
 ## Running it locally

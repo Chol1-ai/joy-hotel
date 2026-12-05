@@ -92,6 +92,33 @@ router.get('/requests', requireAdmin, async (req, res) => {
   }
 });
 
+router.delete('/contacts', requireAdmin, async (req, res) => {
+  try {
+    const result = await Contact.deleteMany({});
+    res.json({ message: 'Contact messages cleared.', deletedCount: result.deletedCount });
+  } catch (error) {
+    console.error('Error clearing contact messages:', error);
+    res.status(500).json({ error: 'Could not clear contact messages.' });
+  }
+});
+
+router.delete('/contacts/:id', requireAdmin, async (req, res) => {
+  try {
+    const contact = await Contact.findByIdAndDelete(req.params.id);
+    if (!contact) {
+      return res.status(404).json({ error: 'Contact message not found.' });
+    }
+
+    res.json({ message: 'Contact message deleted.' });
+  } catch (error) {
+    if (error.name === 'CastError') {
+      return res.status(404).json({ error: 'Contact message not found.' });
+    }
+    console.error('Error deleting contact message:', error);
+    res.status(500).json({ error: 'Could not delete contact message.' });
+  }
+});
+
 router.get('/rooms', requireAdmin, async (req, res) => {
   res.json({ rooms: await loadRooms() });
 });

@@ -516,6 +516,219 @@
         .muted { font-size: 11px; }
         .status-banner { padding: 8px 10px; font-size: 12px; }
       }
+      body.dashboard-mode {
+        background: #f3f5f8;
+        color: #242b35;
+      }
+      body.dashboard-mode .container {
+        max-width: 1440px;
+        padding: 32px clamp(16px, 3vw, 40px);
+      }
+      body.dashboard-mode .topbar {
+        margin: 0 0 24px;
+        padding: 22px 26px;
+        border: 1px solid #e6eaf0;
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 8px 28px rgba(29, 42, 59, .06);
+      }
+      body.dashboard-mode .topbar h1 {
+        color: #202a38;
+        font-size: 28px;
+        letter-spacing: -.035em;
+      }
+      body.dashboard-mode .topbar p { margin-top: 6px; color: #697586; font-size: 14px; }
+      body.dashboard-mode #dashboardView {
+        display: grid;
+        gap: 20px;
+      }
+      body.dashboard-mode #dashboardView > .card {
+        margin: 0;
+        padding: 24px;
+        border-color: #e6eaf0;
+        border-radius: 18px;
+        box-shadow: 0 8px 28px rgba(29, 42, 59, .05);
+      }
+      body.dashboard-mode #dashboardView > .card > h3 {
+        margin: 0 0 20px;
+        color: #202a38;
+        font-size: 19px;
+        letter-spacing: -.02em;
+      }
+      body.dashboard-mode #statsGrid {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 14px;
+      }
+      body.dashboard-mode .stat {
+        min-height: 112px;
+        padding: 20px;
+        border: 1px solid #e6eaf0;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 6px 20px rgba(29, 42, 59, .04);
+      }
+      body.dashboard-mode .stat .muted { color: #718096; font-size: 13px; }
+      body.dashboard-mode .stat strong {
+        margin-top: 12px;
+        color: #202a38;
+        font-size: 30px;
+        line-height: 1;
+      }
+      body.dashboard-mode .panel {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 16px;
+      }
+      body.dashboard-mode .room-card,
+      body.dashboard-mode .gallery-card,
+      body.dashboard-mode .request-card {
+        min-width: 0;
+        padding: 20px;
+        border-color: #e6eaf0;
+        border-radius: 16px;
+        background: #fff;
+        box-shadow: 0 4px 16px rgba(29, 42, 59, .035);
+      }
+      body.dashboard-mode .room-card h4,
+      body.dashboard-mode .gallery-card h4,
+      body.dashboard-mode .request-card h4 {
+        margin: 0;
+        color: #273344;
+        font-size: 16px;
+      }
+      body.dashboard-mode .room-card label,
+      body.dashboard-mode .gallery-card label {
+        display: block;
+        margin: 0 0 14px;
+        color: #536174;
+        font-size: 12px;
+        font-weight: 650;
+      }
+      body.dashboard-mode .room-card input,
+      body.dashboard-mode .room-card select,
+      body.dashboard-mode .room-card textarea,
+      body.dashboard-mode .gallery-card input,
+      body.dashboard-mode .gallery-card select,
+      body.dashboard-mode .gallery-card textarea {
+        min-height: 42px;
+        margin: 7px 0 0;
+        padding: 10px 12px;
+        border: 1px solid #dfe5ec;
+        border-radius: 10px;
+        background: #fbfcfe;
+        color: #273344;
+        font: inherit;
+        font-size: 13px;
+      }
+      body.dashboard-mode .room-card textarea,
+      body.dashboard-mode .gallery-card textarea {
+        min-height: 84px;
+        resize: vertical;
+      }
+      body.dashboard-mode .room-card input:focus,
+      body.dashboard-mode .room-card select:focus,
+      body.dashboard-mode .room-card textarea:focus,
+      body.dashboard-mode .gallery-card input:focus,
+      body.dashboard-mode .gallery-card select:focus,
+      body.dashboard-mode .gallery-card textarea:focus {
+        outline: none;
+        border-color: #b58b3a;
+        box-shadow: 0 0 0 3px rgba(181, 139, 58, .14);
+      }
+      body.dashboard-mode .btn {
+        min-height: 38px;
+        padding: 9px 14px;
+        border-radius: 10px;
+        box-shadow: none;
+        font-size: 13px;
+      }
+      body.dashboard-mode .btn:hover { transform: translateY(-1px); box-shadow: 0 5px 12px rgba(29, 42, 59, .12); }
+      body.dashboard-mode .btn:disabled { cursor: not-allowed; opacity: .48; transform: none; box-shadow: none; }
+      body.dashboard-mode .btn-primary { border-color: #a77d31; background: #a77d31; }
+      body.dashboard-mode .btn-primary:hover { border-color: #926b28; background: #926b28; }
+      body.dashboard-mode .btn-danger { border-color: #d94b47; background: #d94b47; }
+      body.dashboard-mode .notification-bell {
+        border: 1px solid #e6eaf0;
+        border-radius: 12px;
+        background: #fff;
+      }
+      body.dashboard-mode .notification-bell:hover { background: #f6f8fb; }
+      body.dashboard-mode .request-list {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 16px;
+      }
+      body.dashboard-mode .request-card-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+      }
+      body.dashboard-mode .section-count {
+        display: inline-flex;
+        min-width: 24px;
+        height: 24px;
+        margin-left: 6px;
+        align-items: center;
+        justify-content: center;
+        border-radius: 999px;
+        background: #f2eee6;
+        color: #89672d;
+        font-size: 12px;
+        vertical-align: middle;
+      }
+      body.dashboard-mode .table-wrap { max-width: 100%; overflow-x: auto; }
+      body.dashboard-mode .table { min-width: 620px; color: #374151; font-size: 13px; }
+      body.dashboard-mode .table th {
+        position: sticky;
+        top: 0;
+        background: #f7f8fa;
+        color: #5b6675;
+        font-size: 11px;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+      }
+      body.dashboard-mode .table th,
+      body.dashboard-mode .table td { padding: 12px 10px; border-bottom-color: #edf0f3; vertical-align: top; }
+      body.dashboard-mode .table tbody tr:hover { background: #fbfcfe; }
+      body.dashboard-mode .notification-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 12px;
+      }
+      body.dashboard-mode .notification-list .request-card { padding: 16px; }
+      body.dashboard-mode .empty {
+        padding: 22px 12px;
+        color: #758195;
+        font-style: normal;
+        text-align: center;
+      }
+      body.dashboard-mode .pill { padding: 5px 10px; font-size: 11px; }
+      body.dashboard-mode .toast-container { z-index: 10000; }
+      @media (max-width: 768px) {
+        body.dashboard-mode .container { padding: 16px; }
+        body.dashboard-mode .topbar { padding: 18px; }
+        body.dashboard-mode .topbar h1 { font-size: 23px; }
+        body.dashboard-mode #dashboardView > .card { padding: 18px; }
+        body.dashboard-mode #statsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        body.dashboard-mode .panel,
+        body.dashboard-mode .request-list { grid-template-columns: minmax(0, 1fr); }
+        body.dashboard-mode .table { min-width: 560px; }
+      }
+      @media (max-width: 480px) {
+        body.dashboard-mode .container { padding: 10px; }
+        body.dashboard-mode .topbar { padding: 16px; }
+        body.dashboard-mode .topbar h1 { font-size: 20px; }
+        body.dashboard-mode .topbar p { font-size: 12px; }
+        body.dashboard-mode #statsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+        body.dashboard-mode .stat { min-height: 96px; padding: 14px; }
+        body.dashboard-mode .stat strong { font-size: 25px; }
+        body.dashboard-mode #dashboardView > .card { padding: 14px; }
+        body.dashboard-mode .room-card,
+        body.dashboard-mode .gallery-card,
+        body.dashboard-mode .request-card { padding: 14px; }
+        body.dashboard-mode .request-card-header { align-items: flex-start; }
+        body.dashboard-mode .request-card-header .btn { padding: 8px 10px; font-size: 12px; }
+      }
     </style>
   </head>
   <body class="login-mode">
@@ -581,7 +794,7 @@
 
         <div class="card">
           <h3>Recent notifications</h3>
-          <div id="notificationsList"></div>
+          <div id="notificationsList" class="notification-list"></div>
         </div>
 
         <div class="card">
@@ -592,7 +805,10 @@
               <div id="bookingsList"></div>
             </div>
             <div class="request-card">
-              <h4>Contact messages</h4>
+              <div class="request-card-header">
+                <h4>Contact messages <span id="contactsCount" class="section-count">0</span></h4>
+                <button id="clearContactsBtn" class="btn btn-danger" type="button" data-clear-contacts disabled>Clear messages</button>
+              </div>
               <div id="contactsList"></div>
             </div>
           </div>
@@ -617,6 +833,8 @@
       const togglePasswordBtn = document.getElementById('togglePasswordBtn');
       const notificationBellBtn = document.getElementById('notificationBellBtn');
       const notificationBadge = document.getElementById('notificationBadge');
+      const clearContactsBtn = document.getElementById('clearContactsBtn');
+      const contactsCount = document.getElementById('contactsCount');
       const toastContainer = document.getElementById('toastContainer');
 
       let rooms = [];
@@ -668,6 +886,7 @@
 
       function showLogin() {
         document.body.classList.add('login-mode');
+        document.body.classList.remove('dashboard-mode');
         loginView.classList.remove('hidden');
         dashboardView.classList.add('hidden');
         logoutBtn.classList.add('hidden');
@@ -675,6 +894,7 @@
 
       function showDashboard() {
         document.body.classList.remove('login-mode');
+        document.body.classList.add('dashboard-mode');
         loginView.classList.add('hidden');
         dashboardView.classList.remove('hidden');
         logoutBtn.classList.remove('hidden');
@@ -874,25 +1094,38 @@
         }
       }
 
+      function escapeHtml(value) {
+        return String(value ?? '').replace(/[&<>"']/g, (character) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;',
+        })[character]);
+      }
+
       function renderRequests() {
+        contactsCount.textContent = contacts.length;
+        clearContactsBtn.disabled = contacts.length === 0;
+
         if (!bookings.length) {
           bookingsList.innerHTML = '<div class="empty">No bookings yet.</div>';
         } else {
           bookingsList.innerHTML = `
-            <table class="table">
+            <div class="table-wrap"><table class="table">
               <thead><tr><th>Guest</th><th>Room</th><th>Status</th><th>Check-in</th><th>Special Requests</th></tr></thead>
               <tbody>
                 ${bookings.map((booking) => `
                   <tr>
-                    <td>${booking.fullName}<br><span class="muted">${booking.email}</span></td>
-                    <td>${booking.roomType}</td>
-                    <td>${booking.status}<br><span class="muted">${booking.paymentStatus || 'pending'}</span></td>
-                    <td>${new Date(booking.checkIn).toLocaleDateString()}<br><span class="muted">${formatPaymentMethodLabel(booking.paymentMethod)}</span></td>
-                    <td>${booking.specialRequests || '<span class="muted">None</span>'}</td>
+                    <td>${escapeHtml(booking.fullName)}<br><span class="muted">${escapeHtml(booking.email)}</span></td>
+                    <td>${escapeHtml(booking.roomType)}</td>
+                    <td>${escapeHtml(booking.status)}<br><span class="muted">${escapeHtml(booking.paymentStatus || 'pending')}</span></td>
+                    <td>${new Date(booking.checkIn).toLocaleDateString()}<br><span class="muted">${escapeHtml(formatPaymentMethodLabel(booking.paymentMethod))}</span></td>
+                    <td>${booking.specialRequests ? escapeHtml(booking.specialRequests) : '<span class="muted">None</span>'}</td>
                   </tr>
                 `).join('')}
               </tbody>
-            </table>
+            </table></div>
           `;
         }
 
@@ -900,18 +1133,19 @@
           contactsList.innerHTML = '<div class="empty">No messages yet.</div>';
         } else {
           contactsList.innerHTML = `
-            <table class="table">
-              <thead><tr><th>From</th><th>Subject</th><th>Status</th></tr></thead>
+            <div class="table-wrap"><table class="table">
+              <thead><tr><th>From</th><th>Subject and message</th><th>Status</th><th>Action</th></tr></thead>
               <tbody>
                 ${contacts.map((contact) => `
                   <tr>
-                    <td>${contact.name}<br><span class="muted">${contact.email}</span></td>
-                    <td>${contact.subject}<br><span class="muted">${contact.message}</span></td>
-                    <td>${contact.status}</td>
+                    <td>${escapeHtml(contact.name)}<br><span class="muted">${escapeHtml(contact.email)}</span></td>
+                    <td><strong>${escapeHtml(contact.subject)}</strong><br><span class="muted">${escapeHtml(contact.message)}</span></td>
+                    <td><span class="pill ${contact.status === 'new' ? 'full' : 'available'}">${escapeHtml(contact.status)}</span></td>
+                    <td><button class="btn btn-danger" type="button" data-delete-contact="${escapeHtml(contact._id)}" aria-label="Delete message from ${escapeHtml(contact.name)}">Delete</button></td>
                   </tr>
                 `).join('')}
               </tbody>
-            </table>
+            </table></div>
           `;
         }
       }
@@ -954,14 +1188,10 @@
       });
 
       notificationBellBtn.addEventListener('click', () => {
-        // Scroll to notifications card
-        const cards = document.querySelectorAll('.card');
-        if (cards.length >= 4) {
-          cards[3].scrollIntoView({ behavior: 'smooth' });
+        const notificationSection = notificationsList.closest('.card');
+        if (notificationSection) {
+          notificationSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
-        // Clear notifications and hide badge
-        notifications = [];
-        renderNotifications();
       });
 
       logoutBtn.addEventListener('click', async () => {
@@ -971,82 +1201,103 @@
           loginMessage.classList.remove('error');
           loginMessage.textContent = 'You have been logged out.';
         } catch (error) {
-          console.error(error);
+          showStatus(error.message, 'error');
         }
       });
 
       document.addEventListener('click', async (event) => {
-        const target = event.target;
-        if (target.matches('[data-save-room]')) {
-          const roomId = target.getAttribute('data-save-room');
-          const card = target.closest('.room-card');
-          const price = card.querySelector('[data-field="pricePerNight"]').value;
-          const status = card.querySelector('[data-field="status"]').value;
-          const availableCount = card.querySelector('[data-field="availableCount"]').value;
-          const roomNumbers = card.querySelector('[data-field="roomNumbers"]').value;
-          await request(`/api/admin/rooms/${roomId}`, {
-            method: 'PUT',
-            body: JSON.stringify({ pricePerNight: Number(price), status, availableCount: Number(availableCount), roomNumbers }),
-          });
-          localStorage.setItem('joyhotel:inventory-updated', String(Date.now()));
-          showStatus('Room updated successfully. The public website is refreshing now.', 'success');
-          await loadData();
-        }
+        const target = event.target instanceof Element ? event.target.closest('button') : null;
+        if (!target) return;
+        const actionSelector = '[data-save-room], [data-save-gallery], [data-delete-gallery], [data-add-room], [data-delete-room], [data-delete-contact], [data-clear-contacts]';
+        if (!target.matches(actionSelector)) return;
 
-        if (target.matches('[data-save-gallery]')) {
-          const itemId = target.getAttribute('data-save-gallery');
-          const card = target.closest('.gallery-card');
-          const payload = {
-            title: card.querySelector('[data-field="title"]').value,
-            category: card.querySelector('[data-field="category"]').value,
-            imageUrl: card.querySelector('[data-field="imageUrl"]').value,
-            description: card.querySelector('[data-field="description"]').value,
-          };
-          await request(`/api/admin/gallery/${itemId}`, {
-            method: 'PUT',
-            body: JSON.stringify(payload),
-          });
-          localStorage.setItem('joyhotel:gallery-updated', String(Date.now()));
-          showStatus('Gallery item updated successfully. The public website is refreshing now.', 'success');
-          await loadData();
-        }
+        try {
+          target.disabled = true;
 
-        if (target.matches('[data-delete-gallery]')) {
-          const itemId = target.getAttribute('data-delete-gallery');
-          await request(`/api/admin/gallery/${itemId}`, { method: 'DELETE' });
-          localStorage.setItem('joyhotel:gallery-updated', String(Date.now()));
-          showStatus('Gallery item deleted successfully. The public website is refreshing now.', 'success');
-          await loadData();
-        }
-
-        if (target.matches('[data-add-room]')) {
-          const card = target.closest('.room-card');
-          const payload = {
-            id: card.querySelector('[data-new-field="id"]').value,
-            name: card.querySelector('[data-new-field="name"]').value,
-            pricePerNight: card.querySelector('[data-new-field="pricePerNight"]').value,
-            maxGuests: card.querySelector('[data-new-field="maxGuests"]').value,
-            availableCount: card.querySelector('[data-new-field="availableCount"]').value,
-            roomNumbers: card.querySelector('[data-new-field="roomNumbers"]').value,
-            status: card.querySelector('[data-new-field="status"]').value,
-            image: card.querySelector('[data-new-field="image"]').value,
-            description: card.querySelector('[data-new-field="description"]').value,
-          };
-          await request('/api/admin/rooms', {
-            method: 'POST',
-            body: JSON.stringify(payload),
-          });
-          localStorage.setItem('joyhotel:inventory-updated', String(Date.now()));
-          showStatus('Room added successfully. The public website is refreshing now.', 'success');
-          await loadData();
-        }
-
-        if (target.matches('[data-delete-room]')) {
-          const roomId = target.getAttribute('data-delete-room');
-          await request(`/api/admin/rooms/${roomId}`, { method: 'DELETE' });
-          localStorage.setItem('joyhotel:inventory-updated', String(Date.now()));
-          showStatus('Room deleted successfully. The public website is refreshing now.', 'success');
-          await loadData();
+          if (target.matches('[data-save-room]')) {
+            const roomId = target.getAttribute('data-save-room');
+            const card = target.closest('.room-card');
+            const price = card.querySelector('[data-field="pricePerNight"]').value;
+            const status = card.querySelector('[data-field="status"]').value;
+            const availableCount = card.querySelector('[data-field="availableCount"]').value;
+            const roomNumbers = card.querySelector('[data-field="roomNumbers"]').value;
+            await request(`/api/admin/rooms/${roomId}`, {
+              method: 'PUT',
+              body: JSON.stringify({ pricePerNight: Number(price), status, availableCount: Number(availableCount), roomNumbers }),
+            });
+            localStorage.setItem('joyhotel:inventory-updated', String(Date.now()));
+            await loadData();
+            showStatus('Room updated successfully.', 'success');
+          } else if (target.matches('[data-save-gallery]')) {
+            const itemId = target.getAttribute('data-save-gallery');
+            const card = target.closest('.gallery-card');
+            const payload = {
+              title: card.querySelector('[data-field="title"]').value,
+              category: card.querySelector('[data-field="category"]').value,
+              imageUrl: card.querySelector('[data-field="imageUrl"]').value,
+              description: card.querySelector('[data-field="description"]').value,
+            };
+            await request(`/api/admin/gallery/${itemId}`, {
+              method: 'PUT',
+              body: JSON.stringify(payload),
+            });
+            localStorage.setItem('joyhotel:gallery-updated', String(Date.now()));
+            await loadData();
+            showStatus('Gallery item updated successfully.', 'success');
+          } else if (target.matches('[data-delete-gallery]')) {
+            if (!window.confirm('Delete this gallery item?')) return;
+            const itemId = target.getAttribute('data-delete-gallery');
+            await request(`/api/admin/gallery/${itemId}`, { method: 'DELETE' });
+            localStorage.setItem('joyhotel:gallery-updated', String(Date.now()));
+            await loadData();
+            showStatus('Gallery item deleted.', 'success');
+          } else if (target.matches('[data-add-room]')) {
+            const card = target.closest('.room-card');
+            const payload = {
+              id: card.querySelector('[data-new-field="id"]').value,
+              name: card.querySelector('[data-new-field="name"]').value,
+              pricePerNight: card.querySelector('[data-new-field="pricePerNight"]').value,
+              maxGuests: card.querySelector('[data-new-field="maxGuests"]').value,
+              availableCount: card.querySelector('[data-new-field="availableCount"]').value,
+              roomNumbers: card.querySelector('[data-new-field="roomNumbers"]').value,
+              status: card.querySelector('[data-new-field="status"]').value,
+              image: card.querySelector('[data-new-field="image"]').value,
+              description: card.querySelector('[data-new-field="description"]').value,
+            };
+            await request('/api/admin/rooms', {
+              method: 'POST',
+              body: JSON.stringify(payload),
+            });
+            localStorage.setItem('joyhotel:inventory-updated', String(Date.now()));
+            await loadData();
+            showStatus('Room added successfully.', 'success');
+          } else if (target.matches('[data-delete-room]')) {
+            if (!window.confirm('Delete this room type?')) return;
+            const roomId = target.getAttribute('data-delete-room');
+            await request(`/api/admin/rooms/${roomId}`, { method: 'DELETE' });
+            localStorage.setItem('joyhotel:inventory-updated', String(Date.now()));
+            await loadData();
+            showStatus('Room deleted.', 'success');
+          } else if (target.matches('[data-delete-contact]')) {
+            const contactId = target.getAttribute('data-delete-contact');
+            if (!window.confirm('Delete this contact message?')) return;
+            await request(`/api/admin/contacts/${encodeURIComponent(contactId)}`, { method: 'DELETE' });
+            await loadData();
+            showStatus('Contact message deleted.', 'success');
+          } else if (target.matches('[data-clear-contacts]')) {
+            if (!contacts.length || !window.confirm(`Permanently clear all ${contacts.length} contact messages?`)) return;
+            const result = await request('/api/admin/contacts', { method: 'DELETE' });
+            await loadData();
+            showStatus(`${result.deletedCount} contact message${result.deletedCount === 1 ? '' : 's'} cleared.`, 'success');
+          }
+        } catch (error) {
+          showStatus(error.message, 'error');
+        } finally {
+          if (target.matches('[data-clear-contacts]')) {
+            target.disabled = contacts.length === 0;
+          } else if (target.isConnected) {
+            target.disabled = false;
+          }
         }
       });
 
