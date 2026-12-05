@@ -363,8 +363,8 @@
         position: relative;
         padding: 65px 50px;
         background:
-          linear-gradient(rgba(248, 244, 239, 0.78), rgba(248, 244, 239, 0.72)),
-          url("https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop");
+          linear-gradient(rgba(248, 244, 239, 0.45), rgba(248, 244, 239, 0.4)),
+          url("https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=95&w=2000&auto=format&fit=crop");
         background-size: cover;
         background-position: center;
         background-attachment: scroll;
@@ -576,6 +576,8 @@
       }
 
       .hero-right video {
+        position: absolute;
+        inset: 0;
         width: 100%;
         height: 100%;
         object-fit: cover;
@@ -1235,6 +1237,16 @@
 
       .socials a[href*="instagram"]:hover {
         box-shadow: 0 10px 24px rgba(220, 39, 67, 0.28);
+      }
+
+      @media (min-width: 951px) {
+        .hero {
+          min-height: 520px;
+        }
+
+        .hero-left {
+          padding: 30px 50px;
+        }
       }
 
       @media (max-width: 950px) {
