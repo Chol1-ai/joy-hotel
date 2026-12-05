@@ -92,6 +92,51 @@ router.get('/requests', requireAdmin, async (req, res) => {
   }
 });
 
+router.delete('/bookings', requireAdmin, async (req, res) => {
+  try {
+    const bookings = await Booking.find().lean();
+    const rooms = await loadRooms();
+    let restoredRoomNumbers = 0;
+
+    for (const booking of bookings) {
+      for (const assigned of booking.assignedRoomNumbers || []) {
+        const assignment = String(assigned);
+        const separator = assignment.lastIndexOf(': Room ');
+        if (separator < 0) continue;
+
+        const roomName = assignment.slice(0, separator).trim();
+        const roomNumber = assignment.slice(separator + 7).trim();
+        const room = rooms.find((item) => item.name === roomName);
+        if (!room || !roomNumber) continue;
+
+        const roomNumbers = Array.isArray(room.roomNumbers) ? room.roomNumbers : [];
+        if (roomNumbers.includes(roomNumber)) continue;
+
+        room.roomNumbers = [...roomNumbers, roomNumber];
+        room.availableCount = Math.max(Number(room.availableCount) || 0, room.roomNumbers.length);
+        room.status = 'available';
+        restoredRoomNumbers += 1;
+      }
+    }
+
+    if (restoredRoomNumbers) {
+      await saveRooms(rooms);
+    }
+
+    const result = await Booking.deleteMany({
+      _id: { $in: bookings.map((booking) => booking._id) },
+    });
+    res.json({
+      message: 'Bookings cleared.',
+      deletedCount: result.deletedCount,
+      restoredRoomNumbers,
+    });
+  } catch (error) {
+    console.error('Error clearing bookings:', error);
+    res.status(500).json({ error: 'Could not clear bookings.' });
+  }
+});
+
 router.delete('/contacts', requireAdmin, async (req, res) => {
   try {
     const result = await Contact.deleteMany({});

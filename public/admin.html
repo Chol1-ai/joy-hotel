@@ -801,7 +801,10 @@
           <h3>Client requests</h3>
           <div class="request-list">
             <div class="request-card">
-              <h4>Bookings</h4>
+              <div class="request-card-header">
+                <h4>Bookings <span id="bookingsCount" class="section-count">0</span></h4>
+                <button id="clearBookingsBtn" class="btn btn-danger" type="button" data-clear-bookings disabled>Clear bookings</button>
+              </div>
               <div id="bookingsList"></div>
             </div>
             <div class="request-card">
@@ -833,6 +836,8 @@
       const togglePasswordBtn = document.getElementById('togglePasswordBtn');
       const notificationBellBtn = document.getElementById('notificationBellBtn');
       const notificationBadge = document.getElementById('notificationBadge');
+      const clearBookingsBtn = document.getElementById('clearBookingsBtn');
+      const bookingsCount = document.getElementById('bookingsCount');
       const clearContactsBtn = document.getElementById('clearContactsBtn');
       const contactsCount = document.getElementById('contactsCount');
       const toastContainer = document.getElementById('toastContainer');
@@ -1105,6 +1110,8 @@
       }
 
       function renderRequests() {
+        bookingsCount.textContent = bookings.length;
+        clearBookingsBtn.disabled = bookings.length === 0;
         contactsCount.textContent = contacts.length;
         clearContactsBtn.disabled = contacts.length === 0;
 
@@ -1208,7 +1215,7 @@
       document.addEventListener('click', async (event) => {
         const target = event.target instanceof Element ? event.target.closest('button') : null;
         if (!target) return;
-        const actionSelector = '[data-save-room], [data-save-gallery], [data-delete-gallery], [data-add-room], [data-delete-room], [data-delete-contact], [data-clear-contacts]';
+        const actionSelector = '[data-save-room], [data-save-gallery], [data-delete-gallery], [data-add-room], [data-delete-room], [data-delete-contact], [data-clear-contacts], [data-clear-bookings]';
         if (!target.matches(actionSelector)) return;
 
         try {
@@ -1284,6 +1291,13 @@
             await request(`/api/admin/contacts/${encodeURIComponent(contactId)}`, { method: 'DELETE' });
             await loadData();
             showStatus('Contact message deleted.', 'success');
+          } else if (target.matches('[data-clear-bookings]')) {
+            if (!bookings.length || !window.confirm(`Permanently clear all ${bookings.length} booking records? Assigned rooms will be returned to availability. This cannot be undone.`)) return;
+            const result = await request('/api/admin/bookings', { method: 'DELETE' });
+            localStorage.setItem('joyhotel:inventory-updated', String(Date.now()));
+            await loadData();
+            const restored = result.restoredRoomNumbers || 0;
+            showStatus(`${result.deletedCount} booking${result.deletedCount === 1 ? '' : 's'} cleared; ${restored} room assignment${restored === 1 ? '' : 's'} returned to availability.`, 'success');
           } else if (target.matches('[data-clear-contacts]')) {
             if (!contacts.length || !window.confirm(`Permanently clear all ${contacts.length} contact messages?`)) return;
             const result = await request('/api/admin/contacts', { method: 'DELETE' });
@@ -1295,6 +1309,8 @@
         } finally {
           if (target.matches('[data-clear-contacts]')) {
             target.disabled = contacts.length === 0;
+          } else if (target.matches('[data-clear-bookings]')) {
+            target.disabled = bookings.length === 0;
           } else if (target.isConnected) {
             target.disabled = false;
           }
