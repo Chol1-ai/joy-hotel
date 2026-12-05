@@ -220,9 +220,7 @@
         flex-direction: column;
         padding: 24px clamp(20px, 5vw, 72px);
       }
-      body.login-mode .topbar { flex: 0 0 auto; margin: 0; }
-      body.login-mode .topbar h1 { font-size: 20px; letter-spacing: -.03em; }
-      body.login-mode .topbar p { margin-top: 3px; font-size: 12px; }
+      body.login-mode .topbar { display: none; }
       body.login-mode .topbar-actions { display: none; }
       body.login-mode .login {
         width: min(100%, 440px);
@@ -234,19 +232,67 @@
         background: rgba(255, 255, 255, .96);
         box-shadow: 0 28px 80px rgba(47, 36, 27, .13);
       }
-      .login-brand-mark {
-        display: grid;
-        place-items: center;
-        width: 52px;
+      .login-logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        width: max-content;
+        margin: 0 auto 30px;
+      }
+      .login-logo-symbol {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
         height: 52px;
-        margin-bottom: 22px;
-        border-radius: 16px;
-        background: var(--dark);
-        color: #e6c47b;
-        font-family: Georgia, serif;
-        font-size: 30px;
+      }
+      .login-logo-crown {
+        margin-bottom: 1px;
+        color: var(--gold);
+        font-size: 14px;
+        line-height: 1;
+      }
+      .login-logo-j {
+        position: relative;
+        color: var(--gold);
+        font-family: "Cormorant Garamond", Georgia, serif;
+        font-size: 45px;
         font-weight: 700;
-        box-shadow: 0 8px 18px rgba(47, 36, 27, .18);
+        line-height: .8;
+      }
+      .login-logo-j::after {
+        position: absolute;
+        top: 10px;
+        left: 14px;
+        width: 7px;
+        height: 12px;
+        border-radius: 10px;
+        background: #fffdfa;
+        content: "";
+      }
+      .login-logo-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        color: var(--gold);
+        font-family: "Cormorant Garamond", Georgia, serif;
+        line-height: 1;
+      }
+      .login-logo-title {
+        font-size: 25px;
+        font-weight: 600;
+        letter-spacing: .5px;
+      }
+      .login-logo-tagline {
+        margin-top: 4px;
+        color: #98866d;
+        font-family: "Segoe UI", Tahoma, sans-serif;
+        font-size: 7px;
+        font-weight: 600;
+        letter-spacing: 1.7px;
+        text-align: center;
       }
       .login-kicker {
         margin: 0 0 8px;
@@ -498,7 +544,16 @@
       </div>
 
       <div id="loginView" class="card login">
-        <div class="login-brand-mark" aria-hidden="true">J</div>
+        <div class="login-logo" role="img" aria-label="Joy Hotel, your perfect stay">
+          <div class="login-logo-symbol" aria-hidden="true">
+            <span class="login-logo-crown">♛</span>
+            <span class="login-logo-j">J</span>
+          </div>
+          <div class="login-logo-text" aria-hidden="true">
+            <span class="login-logo-title">JOY HOTEL</span>
+            <span class="login-logo-tagline">YOUR PERFECT STAY</span>
+          </div>
+        </div>
         <p class="login-kicker">Joy Hotel staff portal</p>
         <h2>Welcome back</h2>
         <p class="login-copy">Sign in to manage rooms, reservations and guest requests.</p>
