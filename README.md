@@ -39,12 +39,13 @@ Node.js/Express + MongoDB API for reservations and contact messages.
    npm install
    ```
 
-3. **Configure the database connection**
+3. **Configure the server**
    ```bash
    cp .env.example .env
    ```
    Edit `.env` and set `MONGODB_URI` to your local MongoDB (`mongodb://127.0.0.1:27017/joyhotel`)
-   or your Atlas connection string.
+   or your Atlas connection string. Set `ADMIN_USERNAME` and `ADMIN_PASSWORD` to private,
+   strong values for the admin dashboard; there are no built-in admin credentials.
 
 4. **Start MongoDB** (skip if you're using Atlas):
    ```bash
@@ -62,6 +63,10 @@ Node.js/Express + MongoDB API for reservations and contact messages.
 
 6. Open **http://localhost:3000** — the whole site is served from there, and the
    booking/contact forms will talk to the API automatically.
+
+For the deployed site, add `ADMIN_USERNAME` and `ADMIN_PASSWORD` as private environment
+variables in the Render service settings, then redeploy. The admin dashboard is available at
+`/admin`. Do not put real credentials in source control or share them in chat.
 
 ## Notes
 

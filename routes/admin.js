@@ -5,8 +5,8 @@ const Booking = require('../models/Booking');
 const Contact = require('../models/Contact');
 const { loadRooms, saveRooms, loadGallery, saveGallery, loadNotifications } = require('../lib/adminData');
 
-const ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'admin';
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'joyhotel123';
+const ADMIN_USERNAME = process.env.ADMIN_USERNAME;
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 const SESSIONS = new Map();
 
 function generateSessionToken() {
@@ -54,6 +54,10 @@ router.get('/me', requireAdmin, (req, res) => {
 });
 
 router.post('/login', (req, res) => {
+  if (!ADMIN_USERNAME || !ADMIN_PASSWORD) {
+    return res.status(503).json({ error: 'Admin sign-in is not configured on the server.' });
+  }
+
   const { username, password } = req.body || {};
 
   if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {

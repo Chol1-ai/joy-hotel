@@ -205,6 +205,127 @@
       .status-banner.error { border-color: #e2a59f; background: #fff5f4; color: #a7423b; }
       .login { max-width: 480px; margin: 80px auto; }
       .login-form { display: grid; gap: 12px; }
+      body.login-mode {
+        min-height: 100vh;
+        background:
+          radial-gradient(ellipse at 50% 42%, rgba(255, 255, 255, .98), rgba(255, 255, 255, 0) 58%),
+          linear-gradient(135deg, #f7f2eb, #eee4d6);
+      }
+      body.login-mode .container {
+        width: 100%;
+        max-width: none;
+        min-height: 100vh;
+        min-height: 100svh;
+        display: flex;
+        flex-direction: column;
+        padding: 24px clamp(20px, 5vw, 72px);
+      }
+      body.login-mode .topbar { flex: 0 0 auto; margin: 0; }
+      body.login-mode .topbar h1 { font-size: 20px; letter-spacing: -.03em; }
+      body.login-mode .topbar p { margin-top: 3px; font-size: 12px; }
+      body.login-mode .topbar-actions { display: none; }
+      body.login-mode .login {
+        width: min(100%, 440px);
+        max-width: 440px;
+        margin: auto;
+        padding: 38px;
+        border: 1px solid rgba(181, 139, 58, .22);
+        border-radius: 22px;
+        background: rgba(255, 255, 255, .96);
+        box-shadow: 0 28px 80px rgba(47, 36, 27, .13);
+      }
+      .login-brand-mark {
+        display: grid;
+        place-items: center;
+        width: 52px;
+        height: 52px;
+        margin-bottom: 22px;
+        border-radius: 16px;
+        background: var(--dark);
+        color: #e6c47b;
+        font-family: Georgia, serif;
+        font-size: 30px;
+        font-weight: 700;
+        box-shadow: 0 8px 18px rgba(47, 36, 27, .18);
+      }
+      .login-kicker {
+        margin: 0 0 8px;
+        color: #92703a;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: .16em;
+        text-transform: uppercase;
+      }
+      .login h2 { margin: 0 0 10px; font-size: 30px; letter-spacing: -.04em; }
+      .login-copy { margin: 0 0 26px; color: #736c63; line-height: 1.55; }
+      .login-form { gap: 17px; }
+      .login-field label {
+        display: block;
+        margin-bottom: 7px;
+        color: #46382c;
+        font-size: 13px;
+        font-weight: 650;
+      }
+      body.login-mode .login-form input {
+        min-height: 50px;
+        margin: 0;
+        padding: 12px 14px;
+        border: 1px solid #e3d9cb;
+        border-radius: 12px;
+        background: #fff;
+        color: var(--dark);
+        font-size: 15px;
+        transition: border-color .2s ease, box-shadow .2s ease;
+      }
+      body.login-mode .login-form input:focus {
+        outline: none;
+        border-color: var(--gold);
+        box-shadow: 0 0 0 3px rgba(181, 139, 58, .16);
+      }
+      .password-field { position: relative; }
+      body.login-mode .password-field input { padding-right: 72px; }
+      .password-toggle {
+        position: absolute;
+        top: 50%;
+        right: 12px;
+        transform: translateY(-50%);
+        padding: 6px;
+        border: 0;
+        background: transparent;
+        color: #8a692f;
+        font: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .password-toggle:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+      body.login-mode .login-form .btn-primary {
+        min-height: 52px;
+        margin-top: 2px;
+        border-radius: 12px;
+        font-size: 15px;
+      }
+      .login-message { margin: 16px 0 0; line-height: 1.45; }
+      .login-message:empty { display: none; }
+      .login-message.error {
+        padding: 11px 12px;
+        border: 1px solid #e8c1bd;
+        border-radius: 10px;
+        background: #fff5f4;
+        color: #a7423b;
+      }
+      .login-note {
+        margin: 24px 0 0;
+        padding-top: 17px;
+        border-top: 1px solid #eee7de;
+        color: #81786e;
+        font-size: 12px;
+        line-height: 1.5;
+      }
       .hidden { display: none !important; }
       .request-list { display: grid; gap: 12px; }
       .muted { color: #736c63; font-size: 13px; }
@@ -319,6 +440,8 @@
         .table th, .table td { padding: 6px; }
         .request-list { grid-template-columns: 1fr; }
         .login { margin: 40px auto; padding: 16px; }
+        body.login-mode .container { padding: 20px; }
+        body.login-mode .login { margin: auto; padding: 30px 26px; }
         h2 { font-size: 20px; }
         h3 { font-size: 16px; }
         h4 { font-size: 14px; }
@@ -347,6 +470,9 @@
         .table th, .table td { padding: 4px; }
         .pill { padding: 2px 6px; font-size: 10px; }
         .login { margin: 20px auto; padding: 12px; }
+        body.login-mode .container { padding: 16px; }
+        body.login-mode .login { padding: 26px 20px; border-radius: 18px; }
+        body.login-mode .login h2 { font-size: 26px; }
         h2 { font-size: 18px; margin: 8px 0; }
         h3 { font-size: 14px; }
         h4 { font-size: 12px; }
@@ -355,7 +481,7 @@
       }
     </style>
   </head>
-  <body>
+  <body class="login-mode">
     <div class="container">
       <div class="topbar">
         <div>
@@ -372,17 +498,26 @@
       </div>
 
       <div id="loginView" class="card login">
-        <h2>Secure admin access</h2>
-        <p class="muted">Use the credentials configured on the server to continue.</p>
+        <div class="login-brand-mark" aria-hidden="true">J</div>
+        <p class="login-kicker">Joy Hotel staff portal</p>
+        <h2>Welcome back</h2>
+        <p class="login-copy">Sign in to manage rooms, reservations and guest requests.</p>
         <form id="loginForm" class="login-form">
-          <input name="username" placeholder="Admin username" required />
-          <div style="position: relative;">
-            <input id="passwordInput" name="password" type="password" placeholder="Admin password" required />
-            <button type="button" id="togglePasswordBtn" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); background: none; border: none; cursor: pointer; color: #b58b3a; font-size: 18px; padding: 4px;">👁️</button>
+          <div class="login-field">
+            <label for="adminUsername">Username</label>
+            <input id="adminUsername" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required />
           </div>
-          <button class="btn btn-primary" type="submit">Sign in</button>
+          <div class="login-field">
+            <label for="passwordInput">Password</label>
+            <div class="password-field">
+              <input id="passwordInput" name="password" type="password" autocomplete="current-password" required />
+              <button type="button" id="togglePasswordBtn" class="password-toggle" aria-label="Show password" aria-pressed="false">Show</button>
+            </div>
+          </div>
+          <button class="btn btn-primary" type="submit">Sign in to admin</button>
         </form>
-        <p id="loginMessage" class="muted"></p>
+        <p id="loginMessage" class="login-message muted" role="status" aria-live="polite"></p>
+        <p class="login-note">Restricted access. Authorized Joy Hotel staff only.</p>
       </div>
 
       <div id="toastContainer" class="toast-container"></div>
@@ -452,10 +587,14 @@
           e.preventDefault();
           if (passwordInput.type === 'password') {
             passwordInput.type = 'text';
-            togglePasswordBtn.textContent = '🙈';
+            togglePasswordBtn.textContent = 'Hide';
+            togglePasswordBtn.setAttribute('aria-label', 'Hide password');
+            togglePasswordBtn.setAttribute('aria-pressed', 'true');
           } else {
             passwordInput.type = 'password';
-            togglePasswordBtn.textContent = '👁️';
+            togglePasswordBtn.textContent = 'Show';
+            togglePasswordBtn.setAttribute('aria-label', 'Show password');
+            togglePasswordBtn.setAttribute('aria-pressed', 'false');
           }
         });
       }
@@ -484,12 +623,14 @@
       }
 
       function showLogin() {
+        document.body.classList.add('login-mode');
         loginView.classList.remove('hidden');
         dashboardView.classList.add('hidden');
         logoutBtn.classList.add('hidden');
       }
 
       function showDashboard() {
+        document.body.classList.remove('login-mode');
         loginView.classList.add('hidden');
         dashboardView.classList.remove('hidden');
         logoutBtn.classList.remove('hidden');
@@ -758,10 +899,12 @@
             method: 'POST',
             body: JSON.stringify({ username: formData.get('username'), password: formData.get('password') }),
           });
+          loginMessage.classList.remove('error');
           loginMessage.textContent = 'Signed in successfully.';
           await loadData();
           showDashboard();
         } catch (error) {
+          loginMessage.classList.add('error');
           loginMessage.textContent = error.message;
         }
       });
@@ -781,6 +924,7 @@
         try {
           await request('/api/admin/logout', { method: 'POST' });
           showLogin();
+          loginMessage.classList.remove('error');
           loginMessage.textContent = 'You have been logged out.';
         } catch (error) {
           console.error(error);
