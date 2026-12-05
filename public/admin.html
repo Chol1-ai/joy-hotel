@@ -15,6 +15,28 @@
         --success: #2f7d4f;
         --warning: #c97a12;
       }
+      body.dashboard-mode .notification-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+      body.dashboard-mode .notification-heading > h3 {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin: 0;
+        color: #202a38;
+        font-size: 19px;
+        letter-spacing: -.02em;
+      }
+      body.dashboard-mode .notification-heading > h3::before {
+        width: 4px;
+        height: 21px;
+        border-radius: 999px;
+        background: #b58b3a;
+        content: "";
+      }
 
       * { box-sizing: border-box; }
       body {
@@ -527,20 +549,87 @@
       body.dashboard-mode .topbar {
         margin: 0 0 24px;
         padding: 22px 26px;
-        border: 1px solid #e6eaf0;
-        border-radius: 18px;
-        background: #fff;
-        box-shadow: 0 8px 28px rgba(29, 42, 59, .06);
+        border: 1px solid rgba(255, 255, 255, .12);
+        border-radius: 20px;
+        background: linear-gradient(118deg, #251e18 0%, #3c3023 62%, #5b4427 100%);
+        box-shadow: 0 14px 36px rgba(33, 27, 21, .16);
       }
       body.dashboard-mode .topbar h1 {
-        color: #202a38;
-        font-size: 28px;
+        color: #fffaf3;
+        font-size: 29px;
         letter-spacing: -.035em;
       }
-      body.dashboard-mode .topbar p { margin-top: 6px; color: #697586; font-size: 14px; }
+      body.dashboard-mode .topbar p { margin-top: 6px; color: #d7ccbd; font-size: 14px; }
+      body.dashboard-mode .dashboard-brand { display: flex; align-items: center; gap: 16px; }
+      body.dashboard-mode .dashboard-brand-mark {
+        display: grid;
+        width: 52px;
+        height: 52px;
+        place-items: center;
+        border: 1px solid rgba(226, 190, 122, .45);
+        border-radius: 16px;
+        background: rgba(255, 255, 255, .08);
+        color: #e6c47b;
+        font-family: Georgia, serif;
+        font-size: 30px;
+        font-weight: 700;
+      }
+      body.dashboard-mode .dashboard-kicker {
+        margin: 0 0 5px;
+        color: #e6c47b;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: .16em;
+      }
+      body.dashboard-mode .dashboard-brand h1 { margin: 0; }
+      body.dashboard-mode .dashboard-brand p:last-child { margin-bottom: 0; }
+      body.dashboard-mode .topbar-actions { gap: 10px; }
+      body.dashboard-mode .notification-bell {
+        border-color: rgba(255, 255, 255, .2);
+        background: rgba(255, 255, 255, .09);
+        color: #fffaf3;
+      }
+      body.dashboard-mode .notification-bell:hover { background: rgba(255, 255, 255, .17); }
+      body.dashboard-mode .topbar-actions .btn-secondary {
+        border: 1px solid rgba(255, 255, 255, .24);
+        background: rgba(255, 255, 255, .09);
+        color: #fffaf3;
+      }
+      body.dashboard-mode .topbar-actions .btn-secondary:hover { background: rgba(255, 255, 255, .17); }
       body.dashboard-mode #dashboardView {
         display: grid;
         gap: 20px;
+      }
+      body.dashboard-mode .dashboard-nav {
+        position: sticky;
+        top: 10px;
+        z-index: 20;
+        display: flex;
+        gap: 6px;
+        overflow-x: auto;
+        padding: 8px;
+        border: 1px solid #e6eaf0;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, .94);
+        box-shadow: 0 6px 20px rgba(29, 42, 59, .07);
+        scrollbar-width: none;
+      }
+      body.dashboard-mode .dashboard-nav::-webkit-scrollbar { display: none; }
+      body.dashboard-mode .dashboard-nav a {
+        flex: 0 0 auto;
+        padding: 10px 15px;
+        border-radius: 9px;
+        color: #586477;
+        font-size: 13px;
+        font-weight: 650;
+        text-decoration: none;
+        transition: background .2s ease, color .2s ease;
+      }
+      body.dashboard-mode .dashboard-nav a:hover,
+      body.dashboard-mode .dashboard-nav a:focus-visible {
+        outline: none;
+        background: #f3efe8;
+        color: #795b27;
       }
       body.dashboard-mode #dashboardView > .card {
         margin: 0;
@@ -550,22 +639,43 @@
         box-shadow: 0 8px 28px rgba(29, 42, 59, .05);
       }
       body.dashboard-mode #dashboardView > .card > h3 {
+        display: flex;
+        align-items: center;
+        gap: 11px;
         margin: 0 0 20px;
         color: #202a38;
         font-size: 19px;
         letter-spacing: -.02em;
+      }
+      body.dashboard-mode #dashboardView > .card > h3::before {
+        width: 4px;
+        height: 21px;
+        border-radius: 999px;
+        background: #b58b3a;
+        content: "";
       }
       body.dashboard-mode #statsGrid {
         grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
         gap: 14px;
       }
       body.dashboard-mode .stat {
+        position: relative;
+        overflow: hidden;
         min-height: 112px;
         padding: 20px;
         border: 1px solid #e6eaf0;
         border-radius: 16px;
         background: #fff;
         box-shadow: 0 6px 20px rgba(29, 42, 59, .04);
+      }
+      body.dashboard-mode .stat::before {
+        position: absolute;
+        top: 0;
+        right: 0;
+        left: 0;
+        height: 3px;
+        background: linear-gradient(90deg, #b58b3a, #e0c58f);
+        content: "";
       }
       body.dashboard-mode .stat .muted { color: #718096; font-size: 13px; }
       body.dashboard-mode .stat strong {
@@ -706,8 +816,10 @@
       body.dashboard-mode .toast-container { z-index: 10000; }
       @media (max-width: 768px) {
         body.dashboard-mode .container { padding: 16px; }
-        body.dashboard-mode .topbar { padding: 18px; }
+        body.dashboard-mode .topbar { flex-direction: row; align-items: center; padding: 18px; }
+        body.dashboard-mode .topbar-actions { width: auto; justify-content: flex-end; }
         body.dashboard-mode .topbar h1 { font-size: 23px; }
+        body.dashboard-mode .dashboard-nav { top: 6px; }
         body.dashboard-mode #dashboardView > .card { padding: 18px; }
         body.dashboard-mode #statsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         body.dashboard-mode .panel,
@@ -716,9 +828,13 @@
       }
       @media (max-width: 480px) {
         body.dashboard-mode .container { padding: 10px; }
-        body.dashboard-mode .topbar { padding: 16px; }
+        body.dashboard-mode .topbar { flex-direction: column; align-items: stretch; padding: 16px; }
+        body.dashboard-mode .topbar-actions { width: 100%; justify-content: flex-end; }
+        body.dashboard-mode .dashboard-brand { align-items: flex-start; gap: 11px; }
+        body.dashboard-mode .dashboard-brand-mark { width: 42px; height: 42px; border-radius: 13px; font-size: 25px; }
         body.dashboard-mode .topbar h1 { font-size: 20px; }
         body.dashboard-mode .topbar p { font-size: 12px; }
+        body.dashboard-mode .dashboard-kicker { font-size: 9px; }
         body.dashboard-mode #statsGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
         body.dashboard-mode .stat { min-height: 96px; padding: 14px; }
         body.dashboard-mode .stat strong { font-size: 25px; }
@@ -727,23 +843,32 @@
         body.dashboard-mode .gallery-card,
         body.dashboard-mode .request-card { padding: 14px; }
         body.dashboard-mode .request-card-header { align-items: flex-start; }
-        body.dashboard-mode .request-card-header .btn { padding: 8px 10px; font-size: 12px; }
+        body.dashboard-mode .request-card-header .btn { padding: 8px 10px; font-size: 12px; white-space: nowrap; }
+        body.dashboard-mode .notification-heading { flex-wrap: wrap; align-items: center; }
+        body.dashboard-mode .notification-heading .btn { white-space: nowrap; }
       }
     </style>
   </head>
   <body class="login-mode">
     <div class="container">
       <div class="topbar">
-        <div>
+        <div class="dashboard-brand">
+          <div class="dashboard-brand-mark" aria-hidden="true">J</div>
+          <div>
+            <p class="dashboard-kicker">JOY HOTEL · OPERATIONS</p>
           <h1>Joy Hotel Admin Dashboard</h1>
           <p>Manage prices, room availability, gallery items and guest requests.</p>
+          </div>
         </div>
         <div class="topbar-actions">
-          <button id="notificationBellBtn" class="notification-bell" title="View notifications">
-            🔔
+          <button id="notificationBellBtn" class="notification-bell" type="button" title="View notifications" aria-label="View notifications">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9" />
+              <path d="M10 21h4" />
+            </svg>
             <span id="notificationBadge" class="notification-badge hidden">0</span>
           </button>
-          <button id="logoutBtn" class="btn btn-secondary hidden">Logout</button>
+          <button id="logoutBtn" class="btn btn-secondary hidden" type="button">Logout</button>
         </div>
       </div>
 
@@ -780,24 +905,34 @@
       <div id="toastContainer" class="toast-container"></div>
 
       <div id="dashboardView" class="hidden">
+        <nav class="dashboard-nav" aria-label="Dashboard sections">
+          <a href="#statsGrid">Overview</a>
+          <a href="#roomsSection">Rooms & pricing</a>
+          <a href="#gallerySection">Gallery</a>
+          <a href="#notificationsSection">Notifications</a>
+          <a href="#requestsSection">Guest requests</a>
+        </nav>
         <div class="grid" id="statsGrid"></div>
 
-        <div class="card">
+        <div class="card" id="roomsSection">
           <h3>Room availability & pricing</h3>
           <div id="roomsPanel" class="panel"></div>
         </div>
 
-        <div class="card">
+        <div class="card" id="gallerySection">
           <h3>Gallery management</h3>
           <div id="galleryPanel" class="panel"></div>
         </div>
 
-        <div class="card">
-          <h3>Recent notifications</h3>
+        <div class="card" id="notificationsSection">
+          <div class="notification-heading">
+            <h3>Recent notifications <span id="notificationsCount" class="section-count">0</span></h3>
+            <button id="clearNotificationsBtn" class="btn btn-secondary" type="button" data-clear-notifications disabled>Clear notifications</button>
+          </div>
           <div id="notificationsList" class="notification-list"></div>
         </div>
 
-        <div class="card">
+        <div class="card" id="requestsSection">
           <h3>Client requests</h3>
           <div class="request-list">
             <div class="request-card">
@@ -836,6 +971,8 @@
       const togglePasswordBtn = document.getElementById('togglePasswordBtn');
       const notificationBellBtn = document.getElementById('notificationBellBtn');
       const notificationBadge = document.getElementById('notificationBadge');
+      const clearNotificationsBtn = document.getElementById('clearNotificationsBtn');
+      const notificationsCount = document.getElementById('notificationsCount');
       const clearBookingsBtn = document.getElementById('clearBookingsBtn');
       const bookingsCount = document.getElementById('bookingsCount');
       const clearContactsBtn = document.getElementById('clearContactsBtn');
@@ -1074,6 +1211,8 @@
       }
 
       function renderNotifications() {
+        notificationsCount.textContent = notifications.length;
+        clearNotificationsBtn.disabled = notifications.length === 0;
         if (!notifications.length) {
           notificationsList.innerHTML = '<div class="empty">No notifications yet.</div>';
           updateNotificationBadge();
@@ -1083,8 +1222,8 @@
         notificationsList.innerHTML = notifications.map((item) => `
           <div class="request-card">
             <strong>${item.type === 'footer_email_click' ? 'Footer email clicked' : 'Notification'}</strong>
-            <p class="muted">${item.details?.email || 'No email recorded'}</p>
-            <p class="muted">${new Date(item.createdAt).toLocaleString()}</p>
+            <p class="muted">${escapeHtml(item.details?.email || 'No email recorded')}</p>
+            <p class="muted">${escapeHtml(new Date(item.createdAt).toLocaleString())}</p>
           </div>
         `).join('');
         updateNotificationBadge();
@@ -1215,7 +1354,7 @@
       document.addEventListener('click', async (event) => {
         const target = event.target instanceof Element ? event.target.closest('button') : null;
         if (!target) return;
-        const actionSelector = '[data-save-room], [data-save-gallery], [data-delete-gallery], [data-add-room], [data-delete-room], [data-delete-contact], [data-clear-contacts], [data-clear-bookings]';
+        const actionSelector = '[data-save-room], [data-save-gallery], [data-delete-gallery], [data-add-room], [data-delete-room], [data-delete-contact], [data-clear-contacts], [data-clear-bookings], [data-clear-notifications]';
         if (!target.matches(actionSelector)) return;
 
         try {
@@ -1298,6 +1437,11 @@
             await loadData();
             const restored = result.restoredRoomNumbers || 0;
             showStatus(`${result.deletedCount} booking${result.deletedCount === 1 ? '' : 's'} cleared; ${restored} room assignment${restored === 1 ? '' : 's'} returned to availability.`, 'success');
+          } else if (target.matches('[data-clear-notifications]')) {
+            if (!notifications.length || !window.confirm(`Permanently clear all ${notifications.length} notifications?`)) return;
+            const result = await request('/api/admin/notifications', { method: 'DELETE' });
+            await loadData();
+            showStatus(`${result.deletedCount} notification${result.deletedCount === 1 ? '' : 's'} cleared.`, 'success');
           } else if (target.matches('[data-clear-contacts]')) {
             if (!contacts.length || !window.confirm(`Permanently clear all ${contacts.length} contact messages?`)) return;
             const result = await request('/api/admin/contacts', { method: 'DELETE' });
@@ -1311,6 +1455,8 @@
             target.disabled = contacts.length === 0;
           } else if (target.matches('[data-clear-bookings]')) {
             target.disabled = bookings.length === 0;
+          } else if (target.matches('[data-clear-notifications]')) {
+            target.disabled = notifications.length === 0;
           } else if (target.isConnected) {
             target.disabled = false;
           }

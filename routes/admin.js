@@ -3,7 +3,14 @@ const crypto = require('crypto');
 const router = express.Router();
 const Booking = require('../models/Booking');
 const Contact = require('../models/Contact');
-const { loadRooms, saveRooms, loadGallery, saveGallery, loadNotifications } = require('../lib/adminData');
+const {
+  loadRooms,
+  saveRooms,
+  loadGallery,
+  saveGallery,
+  loadNotifications,
+  saveNotifications,
+} = require('../lib/adminData');
 
 const ADMIN_USERNAME = process.env.ADMIN_USERNAME;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
@@ -161,6 +168,17 @@ router.delete('/contacts/:id', requireAdmin, async (req, res) => {
     }
     console.error('Error deleting contact message:', error);
     res.status(500).json({ error: 'Could not delete contact message.' });
+  }
+});
+
+router.delete('/notifications', requireAdmin, async (req, res) => {
+  try {
+    const notifications = await loadNotifications();
+    await saveNotifications([]);
+    res.json({ message: 'Notifications cleared.', deletedCount: notifications.length });
+  } catch (error) {
+    console.error('Error clearing admin notifications:', error);
+    res.status(500).json({ error: 'Could not clear notifications.' });
   }
 });
 
