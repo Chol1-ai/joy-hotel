@@ -302,8 +302,7 @@
         letter-spacing: .16em;
         text-transform: uppercase;
       }
-      .login h2 { margin: 0 0 10px; font-size: 30px; letter-spacing: -.04em; }
-      .login-copy { margin: 0 0 26px; color: #736c63; line-height: 1.55; }
+      .login h2 { margin: 0 0 26px; font-size: 30px; letter-spacing: -.04em; text-align: center; }
       .login-form { gap: 17px; }
       .login-field label {
         display: block;
@@ -363,14 +362,6 @@
         border-radius: 10px;
         background: #fff5f4;
         color: #a7423b;
-      }
-      .login-note {
-        margin: 24px 0 0;
-        padding-top: 17px;
-        border-top: 1px solid #eee7de;
-        color: #81786e;
-        font-size: 12px;
-        line-height: 1.5;
       }
       .hidden { display: none !important; }
       .request-list { display: grid; gap: 12px; }
@@ -556,7 +547,6 @@
         </div>
         <p class="login-kicker">Joy Hotel staff portal</p>
         <h2>Welcome back</h2>
-        <p class="login-copy">Sign in to manage rooms, reservations and guest requests.</p>
         <form id="loginForm" class="login-form">
           <div class="login-field">
             <label for="adminUsername">Username</label>
@@ -572,7 +562,6 @@
           <button class="btn btn-primary" type="submit">Sign in to admin</button>
         </form>
         <p id="loginMessage" class="login-message muted" role="status" aria-live="polite"></p>
-        <p class="login-note">Restricted access. Authorized Joy Hotel staff only.</p>
       </div>
 
       <div id="toastContainer" class="toast-container"></div>
