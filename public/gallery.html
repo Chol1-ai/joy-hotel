@@ -503,12 +503,25 @@ nav a:hover::after {
 footer{
     border-top:1px solid var(--border);
     background:linear-gradient(135deg, #faf7f2 0%, #f5f0e8 100%);
-    padding:50px 50px 30px;
+    padding:32px 32px 16px;
     display:grid;
     grid-template-columns:1.2fr 1fr 1fr 1fr;
-    gap:40px;
+    gap:28px;
     position:relative;
     overflow:hidden;
+}
+
+.footer-copyright{
+    grid-column:1 / -1;
+    position:relative;
+    z-index:1;
+    padding-top:10px;
+    border-top:1px solid rgba(204,181,141,0.55);
+    color:#8f7d68;
+    font-size:11px;
+    line-height:1.4;
+    letter-spacing:0.5px;
+    text-align:center;
 }
 
 /* ANIMATED BACKGROUND ELEMENTS */
@@ -557,8 +570,8 @@ footer > div {
 footer h4{
     font-family:'Cormorant Garamond', serif;
     color:#b58b3a;
-    font-size:24px;
-    margin-bottom:20px;
+    font-size:20px;
+    margin-bottom:14px;
     font-weight: 600;
     position:relative;
     display:inline-block;
@@ -588,14 +601,14 @@ footer h4:hover {
 }
 
 footer p, footer li, footer a, footer span, footer small {
-        line-height: 1.8;
+        line-height: 1.6;
         list-style: none;
-        font-size: 13px;
+        font-size: 12px;
         color: #554a3e;
       }
 
 footer ul li {
-    margin-bottom: 8px;
+    margin-bottom: 4px;
     position:relative;
     overflow:hidden;
 }
@@ -652,17 +665,17 @@ footer ul li a:hover::before {
 .contact-item{
     display:flex;
     gap:12px;
-    margin-bottom:15px;
+    margin-bottom:10px;
     align-items:flex-start;
     position:relative;
-    padding:8px;
+    padding:6px;
     border-radius:6px;
     transition:all 0.3s ease;
 }
 
 .contact-item:hover {
     background:rgba(181, 139, 58, 0.06);
-    padding:8px 12px;
+    padding:6px 10px;
 }
 
 .contact-item i{
@@ -696,13 +709,13 @@ footer ul li a:hover::before {
 .socials{
     display:flex;
     gap:12px;
-    margin-top:20px;
+    margin-top:12px;
     flex-wrap:wrap;
 }
 
 .socials a{
-    width:40px;
-    height:40px;
+    width:36px;
+    height:36px;
     border-radius:50%;
     display:flex;
     align-items:center;
@@ -911,9 +924,6 @@ body.nav-open{ overflow:hidden; }
         the heart of<br>
         the city.
     </p>
-    <p style="margin-top:55px; color: #8f7d68; font-size: 11px; letter-spacing:0.5px;">
-        © 2026 copyright Joy-Hotel.com
-    </p>
 </div>
 
 <div>
@@ -967,6 +977,7 @@ body.nav-open{ overflow:hidden; }
     </div>
 </div>
 
+<div class="footer-copyright">© 2026 copyright Joy-Hotel.com</div>
 </footer>
 
 </div>
