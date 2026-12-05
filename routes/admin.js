@@ -15,6 +15,7 @@ const {
 const ADMIN_USERNAME = process.env.ADMIN_USERNAME;
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 const SESSIONS = new Map();
+const GALLERY_CATEGORIES = new Set(['rooms', 'dining', 'spa', 'events', 'facilities']);
 
 function generateSessionToken() {
   return crypto.randomBytes(24).toString('hex');
@@ -295,18 +296,73 @@ router.get('/gallery', requireAdmin, async (req, res) => {
   res.json({ gallery: await loadGallery() });
 });
 
+router.post('/gallery', requireAdmin, async (req, res) => {
+  try {
+    const body = req.body || {};
+    const title = String(body.title || '').trim();
+    const category = String(body.category || '').trim();
+    const imageUrl = String(body.imageUrl || '').trim();
+    const description = String(body.description || '').trim();
+
+    if (!title || !imageUrl) {
+      return res.status(400).json({ error: 'A title and image URL are required.' });
+    }
+    if (!GALLERY_CATEGORIES.has(category)) {
+      return res.status(400).json({ error: 'Choose a valid gallery category.' });
+    }
+    if (!/^https?:\/\//i.test(imageUrl) && (!imageUrl.startsWith('/') || imageUrl.startsWith('//'))) {
+      return res.status(400).json({ error: 'Use an HTTPS image URL or a site-relative image path.' });
+    }
+
+    const items = await loadGallery();
+    const baseId = normalizeRoomId(title) || `gallery-${Date.now()}`;
+    let id = baseId;
+    let suffix = 2;
+    while (items.some((item) => item.id === id)) {
+      id = `${baseId}-${suffix}`;
+      suffix += 1;
+    }
+
+    const item = { id, title, category, imageUrl, description };
+    items.push(item);
+    await saveGallery(items);
+    res.status(201).json({ item });
+  } catch (error) {
+    console.error('Error creating gallery item:', error);
+    res.status(500).json({ error: 'Could not create gallery item.' });
+  }
+});
+
 router.put('/gallery/:id', requireAdmin, async (req, res) => {
   try {
-    const items = loadGallery();
+    const items = await loadGallery();
     const item = items.find((entry) => entry.id === req.params.id);
     if (!item) {
       return res.status(404).json({ error: 'Gallery item not found.' });
     }
 
-    item.title = req.body.title || item.title;
-    item.description = req.body.description ?? item.description;
-    item.category = req.body.category || item.category;
-    item.imageUrl = req.body.imageUrl || item.imageUrl;
+    const body = req.body || {};
+    if (body.title !== undefined) {
+      const title = String(body.title).trim();
+      if (!title) return res.status(400).json({ error: 'Gallery title cannot be empty.' });
+      item.title = title;
+    }
+    if (body.description !== undefined) {
+      item.description = String(body.description).trim();
+    }
+    if (body.category !== undefined) {
+      if (!GALLERY_CATEGORIES.has(body.category)) {
+        return res.status(400).json({ error: 'Choose a valid gallery category.' });
+      }
+      item.category = body.category;
+    }
+    if (body.imageUrl !== undefined) {
+      const imageUrl = String(body.imageUrl).trim();
+      if (!/^https?:\/\//i.test(imageUrl) && (!imageUrl.startsWith('/') || imageUrl.startsWith('//'))) {
+        return res.status(400).json({ error: 'Use an HTTPS image URL or a site-relative image path.' });
+      }
+      item.imageUrl = imageUrl;
+    }
 
     await saveGallery(items);
     res.json({ item });
@@ -318,7 +374,7 @@ router.put('/gallery/:id', requireAdmin, async (req, res) => {
 
 router.delete('/gallery/:id', requireAdmin, async (req, res) => {
   try {
-    const items = loadGallery();
+    const items = await loadGallery();
     const nextItems = items.filter((entry) => entry.id !== req.params.id);
     if (nextItems.length === items.length) {
       return res.status(404).json({ error: 'Gallery item not found.' });

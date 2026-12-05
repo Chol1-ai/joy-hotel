@@ -539,7 +539,12 @@
         .status-banner { padding: 8px 10px; font-size: 12px; }
       }
       body.dashboard-mode {
-        background: #f3f5f8;
+        background-color: #ede8df;
+        background-image:
+          radial-gradient(ellipse at 10% 12%, rgba(181, 139, 58, .13), transparent 34rem),
+          radial-gradient(ellipse at 92% 38%, rgba(111, 139, 127, .12), transparent 38rem),
+          linear-gradient(135deg, #f1ece4 0%, #e8edf0 100%);
+        background-attachment: fixed;
         color: #242b35;
       }
       body.dashboard-mode .container {
@@ -695,8 +700,62 @@
         padding: 20px;
         border-color: #e6eaf0;
         border-radius: 16px;
-        background: #fff;
+        background: #fffefa;
         box-shadow: 0 4px 16px rgba(29, 42, 59, .035);
+      }
+      body.dashboard-mode .create-card {
+        border: 1px dashed #c9b47e;
+        background: linear-gradient(145deg, #fffdf8 0%, #f6f0e5 100%);
+        box-shadow: 0 8px 22px rgba(111, 84, 36, .07);
+      }
+      body.dashboard-mode .create-card-header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+      body.dashboard-mode .create-card-header p {
+        margin: 4px 0 0;
+        color: #7b8491;
+        font-size: 12px;
+        font-weight: 400;
+      }
+      body.dashboard-mode .create-card-icon {
+        display: grid;
+        flex: 0 0 40px;
+        width: 40px;
+        height: 40px;
+        place-items: center;
+        border-radius: 12px;
+        background: #eadfc5;
+        color: #84652e;
+        font-size: 25px;
+        font-weight: 400;
+      }
+      body.dashboard-mode .create-form-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 12px;
+      }
+      body.dashboard-mode .create-form-full { grid-column: 1 / -1; }
+      body.dashboard-mode .gallery-card-preview {
+        height: 150px;
+        margin: -20px -20px 16px;
+        overflow: hidden;
+        border-radius: 15px 15px 0 0;
+        background: linear-gradient(135deg, #e8e1d4, #dce5e2);
+      }
+      body.dashboard-mode .gallery-card-preview img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      body.dashboard-mode .gallery-card-preview.empty-preview {
+        display: grid;
+        place-items: center;
+        color: #7b8491;
+        font-size: 12px;
       }
       body.dashboard-mode .room-card h4,
       body.dashboard-mode .gallery-card h4,
@@ -842,6 +901,9 @@
         body.dashboard-mode .room-card,
         body.dashboard-mode .gallery-card,
         body.dashboard-mode .request-card { padding: 14px; }
+        body.dashboard-mode .create-form-grid { grid-template-columns: minmax(0, 1fr); }
+        body.dashboard-mode .create-form-full { grid-column: auto; }
+        body.dashboard-mode .gallery-card-preview { height: 132px; margin: -14px -14px 14px; }
         body.dashboard-mode .request-card-header { align-items: flex-start; }
         body.dashboard-mode .request-card-header .btn { padding: 8px 10px; font-size: 12px; white-space: nowrap; }
         body.dashboard-mode .notification-heading { flex-wrap: wrap; align-items: center; }
@@ -1083,51 +1145,56 @@
 
       function renderRooms() {
         const newRoomForm = `
-          <div class="room-card">
-            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
-              <h4>Add New Room</h4>
-              <span class="pill available">New</span>
+          <div class="room-card create-card">
+            <div class="create-card-header">
+              <span class="create-card-icon" aria-hidden="true">+</span>
+              <div>
+                <h4>Add a room type</h4>
+                <p>Set up room details and availability.</p>
+              </div>
             </div>
-            <label>
-              Room ID
-              <input type="text" data-new-field="id" placeholder="e.g. deluxe" />
-            </label>
-            <label>
-              Room Name
-              <input type="text" data-new-field="name" placeholder="Deluxe Room" />
-            </label>
-            <label>
-              Price per night
-              <input type="number" min="0" data-new-field="pricePerNight" placeholder="180000" />
-            </label>
-            <label>
-              Maximum guests
-              <input type="number" min="1" data-new-field="maxGuests" placeholder="2" />
-            </label>
-            <label>
-              Number of available rooms
-              <input type="number" min="0" data-new-field="availableCount" placeholder="4" />
-            </label>
-            <label>
-              Room numbers (comma separated)
-              <input type="text" data-new-field="roomNumbers" placeholder="101, 102, 103" />
-            </label>
-            <label>
-              Availability status
-              <select data-new-field="status">
-                <option value="available">Available</option>
-                <option value="full">Full</option>
-              </select>
-            </label>
-            <label>
-              Image URL
-              <input type="text" data-new-field="image" placeholder="https://..." />
-            </label>
-            <label>
-              Description
-              <textarea data-new-field="description" placeholder="Room description..."></textarea>
-            </label>
-            <button class="btn btn-primary" data-add-room>Add room</button>
+            <div class="create-form-grid">
+              <label>
+                Room ID
+                <input type="text" data-new-field="id" placeholder="e.g. deluxe" />
+              </label>
+              <label>
+                Room name
+                <input type="text" data-new-field="name" placeholder="Deluxe Room" />
+              </label>
+              <label>
+                Price per night
+                <input type="number" min="0" data-new-field="pricePerNight" placeholder="180000" />
+              </label>
+              <label>
+                Maximum guests
+                <input type="number" min="1" data-new-field="maxGuests" placeholder="2" />
+              </label>
+              <label>
+                Available rooms
+                <input type="number" min="0" data-new-field="availableCount" placeholder="4" />
+              </label>
+              <label>
+                Room numbers
+                <input type="text" data-new-field="roomNumbers" placeholder="101, 102, 103" />
+              </label>
+              <label>
+                Availability status
+                <select data-new-field="status">
+                  <option value="available">Available</option>
+                  <option value="full">Full</option>
+                </select>
+              </label>
+              <label>
+                Image URL
+                <input type="text" data-new-field="image" placeholder="https://..." />
+              </label>
+              <label class="create-form-full">
+                Description
+                <textarea data-new-field="description" placeholder="Describe the room and its features..."></textarea>
+              </label>
+            </div>
+            <button type="button" class="btn btn-primary" data-add-room>Add room</button>
           </div>
         `;
 
@@ -1171,22 +1238,62 @@
       }
 
       function renderGallery() {
-        if (!gallery.length) {
-          galleryPanel.innerHTML = '<div class="empty">No gallery items yet.</div>';
-          return;
-        }
+        const newGalleryForm = `
+          <div class="gallery-card create-card">
+            <div class="create-card-header">
+              <span class="create-card-icon" aria-hidden="true">+</span>
+              <div>
+                <h4>Add a gallery image</h4>
+                <p>Show guests another part of Joy Hotel.</p>
+              </div>
+            </div>
+            <div class="create-form-grid">
+              <label>
+                Title
+                <input type="text" data-new-gallery-field="title" placeholder="Poolside at sunset" maxlength="120" />
+              </label>
+              <label>
+                Category
+                <select data-new-gallery-field="category">
+                  <option value="rooms">Rooms</option>
+                  <option value="dining">Dining</option>
+                  <option value="spa">Spa</option>
+                  <option value="events">Events</option>
+                  <option value="facilities">Facilities</option>
+                </select>
+              </label>
+              <label class="create-form-full">
+                Image URL or site path
+                <input type="text" data-new-gallery-field="imageUrl" placeholder="https://... or /images/..." />
+              </label>
+              <label class="create-form-full">
+                Description
+                <textarea data-new-gallery-field="description" placeholder="Add a short description..."></textarea>
+              </label>
+            </div>
+            <button type="button" class="btn btn-primary" data-add-gallery>Add gallery image</button>
+          </div>
+        `;
 
-        galleryPanel.innerHTML = gallery.map((item) => `
+        galleryPanel.innerHTML = newGalleryForm + gallery.map((item) => {
+          const previewUrl = safeImageUrl(item.imageUrl);
+          const title = escapeHtml(item.title);
+          const description = escapeHtml(item.description || '');
+          const itemId = escapeHtml(item.id);
+          return `
           <div class="gallery-card">
-            <h4>${item.title}</h4>
-            <p class="muted">${item.description || ''}</p>
+            ${previewUrl
+              ? `<div class="gallery-card-preview"><img src="${previewUrl}" alt="${title}" loading="lazy" /></div>`
+              : '<div class="gallery-card-preview empty-preview">Image preview unavailable</div>'}
+            <h4>${title}</h4>
+            <p class="muted">${description}</p>
             <label>
               Title
-              <input type="text" data-gallery-id="${item.id}" data-field="title" value="${item.title}" />
+              <input type="text" data-gallery-id="${itemId}" data-field="title" value="${title}" />
             </label>
             <label>
               Category
-              <select data-gallery-id="${item.id}" data-field="category">
+              <select data-gallery-id="${itemId}" data-field="category">
                 <option value="rooms" ${item.category === 'rooms' ? 'selected' : ''}>Rooms</option>
                 <option value="dining" ${item.category === 'dining' ? 'selected' : ''}>Dining</option>
                 <option value="spa" ${item.category === 'spa' ? 'selected' : ''}>Spa</option>
@@ -1196,18 +1303,18 @@
             </label>
             <label>
               Image URL
-              <input type="text" data-gallery-id="${item.id}" data-field="imageUrl" value="${item.imageUrl}" />
+              <input type="text" data-gallery-id="${itemId}" data-field="imageUrl" value="${escapeHtml(item.imageUrl)}" />
             </label>
             <label>
               Description
-              <textarea data-gallery-id="${item.id}" data-field="description">${item.description || ''}</textarea>
+              <textarea data-gallery-id="${itemId}" data-field="description">${description}</textarea>
             </label>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button class="btn btn-primary" data-save-gallery="${item.id}">Save</button>
-              <button class="btn btn-danger" data-delete-gallery="${item.id}">Delete</button>
+              <button type="button" class="btn btn-primary" data-save-gallery="${itemId}">Save</button>
+              <button type="button" class="btn btn-danger" data-delete-gallery="${itemId}">Delete</button>
             </div>
           </div>
-        `).join('');
+        `}).join('');
       }
 
       function renderNotifications() {
@@ -1246,6 +1353,14 @@
           '"': '&quot;',
           "'": '&#39;',
         })[character]);
+      }
+
+      function safeImageUrl(value) {
+        const imageUrl = String(value || '').trim();
+        if (!/^https?:\/\//i.test(imageUrl) && (!imageUrl.startsWith('/') || imageUrl.startsWith('//'))) {
+          return '';
+        }
+        return escapeHtml(imageUrl);
       }
 
       function renderRequests() {
@@ -1354,7 +1469,7 @@
       document.addEventListener('click', async (event) => {
         const target = event.target instanceof Element ? event.target.closest('button') : null;
         if (!target) return;
-        const actionSelector = '[data-save-room], [data-save-gallery], [data-delete-gallery], [data-add-room], [data-delete-room], [data-delete-contact], [data-clear-contacts], [data-clear-bookings], [data-clear-notifications]';
+        const actionSelector = '[data-save-room], [data-save-gallery], [data-delete-gallery], [data-add-room], [data-add-gallery], [data-delete-room], [data-delete-contact], [data-clear-contacts], [data-clear-bookings], [data-clear-notifications]';
         if (!target.matches(actionSelector)) return;
 
         try {
@@ -1417,6 +1532,25 @@
             localStorage.setItem('joyhotel:inventory-updated', String(Date.now()));
             await loadData();
             showStatus('Room added successfully.', 'success');
+          } else if (target.matches('[data-add-gallery]')) {
+            const card = target.closest('.gallery-card');
+            const payload = {
+              title: card.querySelector('[data-new-gallery-field="title"]').value.trim(),
+              category: card.querySelector('[data-new-gallery-field="category"]').value,
+              imageUrl: card.querySelector('[data-new-gallery-field="imageUrl"]').value.trim(),
+              description: card.querySelector('[data-new-gallery-field="description"]').value.trim(),
+            };
+            if (!payload.title || !payload.imageUrl) {
+              showStatus('Enter a gallery title and image URL.', 'error');
+              return;
+            }
+            await request('/api/admin/gallery', {
+              method: 'POST',
+              body: JSON.stringify(payload),
+            });
+            localStorage.setItem('joyhotel:gallery-updated', String(Date.now()));
+            await loadData();
+            showStatus('Gallery image added successfully.', 'success');
           } else if (target.matches('[data-delete-room]')) {
             if (!window.confirm('Delete this room type?')) return;
             const roomId = target.getAttribute('data-delete-room');
